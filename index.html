@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Academy | Learn. Build. Code.</title>
+<style>
+:root{--navy:#101a35;--blue:#4169e1;--cyan:#35c6d8;--ink:#17213b;--muted:#66718a;--paper:#f5f7fc;--white:#fff;--line:#e5e9f2}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--navy);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5}
+.brand{font-size:1.25rem;font-weight:850;letter-spacing:.2px}.brand span{color:var(--cyan)}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:#dce5ff;text-decoration:none;font-size:.93rem}nav a:hover{color:var(--cyan)}
+.hero{padding:70px 7% 64px;background:linear-gradient(120deg,#101a35,#243e78 68%,#286e9b);color:white}
+.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.eyebrow{color:#76e2ec;font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}
+h1{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.05;margin:14px 0}.hero p{color:#d7e0f6;line-height:1.7;max-width:620px}
+.btn{border:0;border-radius:10px;padding:12px 18px;background:var(--cyan);color:#09203a;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;margin:8px 8px 0 0}.btn.secondary{background:transparent;border:1px solid #91a6d4;color:white}
+.hero-card{background:#ffffff12;border:1px solid #ffffff30;padding:22px;border-radius:18px;backdrop-filter:blur(8px)}
+.code-lines{font-family:ui-monospace,monospace;background:#0b1227;border-radius:12px;padding:18px;color:#b9f3ed;line-height:1.8;font-size:.9rem;overflow:auto}.code-lines .pink{color:#ff9acb}.code-lines .yellow{color:#ffdc85}
+main{max-width:1100px;margin:auto;padding:38px 22px 70px}.section{margin:26px 0 48px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:18px}h2{font-size:1.8rem;margin:0 0 7px}.sub{color:var(--muted);margin:0;line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 7px 22px #1a2b4d08}.icon{font-size:1.8rem}.card h3{margin:12px 0 7px}.card p{color:var(--muted);line-height:1.55;font-size:.94rem}.tag{display:inline-block;background:#eaf8fb;color:#167386;padding:5px 9px;border-radius:30px;font-size:.75rem;font-weight:750}
+.lesson-detail{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px}.lesson-detail.show{display:block}.lesson-detail li{margin:8px 0;line-height:1.5}
+.workspace{background:#111a30;border-radius:18px;padding:18px;color:white}.workspace-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.workspace-top p{color:#bdc8e0;margin:4px 0}.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.editor-label{font-size:.82rem;color:#b9c9e8;margin:0 0 7px}.editor-grid textarea{width:100%;height:235px;resize:vertical;background:#080f20;color:#d8e6ff;border:1px solid #34415d;border-radius:10px;padding:13px;font:13px/1.55 ui-monospace,monospace;outline:none}.preview{background:white;border:0;border-radius:10px;width:100%;height:235px}.editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.editor-actions .btn{margin:0}.btn.run{background:#65e6a5}.btn.reset{background:#273653;color:white;border:1px solid #455574}
+footer{background:#101a35;color:#cbd5ea;text-align:center;padding:25px;font-size:.9rem}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.hero-inner{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.editor-grid{grid-template-columns:1fr}.hero{padding:50px 6%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Code <span>Academy</span></div>
+  <nav><a href="#lessons">Lessons</a><a href="#projects">Projects</a><a href="#playground">Code Playground</a></nav>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Learn • Build • Create</div>
+      <h1>Your journey into coding starts here.</h1>
+      <p>Learn programming step by step, practise with real projects, and experiment with code in your browser. No experience needed to begin.</p>
+      <a class="btn" href="#lessons">Start learning</a><a class="btn secondary" href="#playground">Try the code editor</a>
+    </div>
+    <div class="hero-card">
+      <div class="code-lines"><span class="pink">const</span> goal = <span class="yellow">"Build something great"</span>;<br><span class="pink">function</span> startLearning() {<br>&nbsp;&nbsp;learn();<br>&nbsp;&nbsp;practise();<br>&nbsp;&nbsp;createProject();<br>}<br><span class="pink">startLearning</span>();<br><span class="yellow">// Your future starts now!</span></div>
+    </div>
+  </div>
+</section>
+<main>
+  <section class="section" id="lessons">
+    <div class="section-head"><div><h2>Programming lessons</h2><p class="sub">Choose a topic and learn the foundations.</p></div></div>
+    <div class="cards">
+      <article class="card"><div class="icon">🌐</div><span class="tag">Beginner</span><h3>HTML basics</h3><p>Learn how web pages are structured with headings, paragraphs, links and images.</p><button class="btn" onclick="showLesson('html')">Open lesson</button></article>
+      <article class="card"><div class="icon">🎨</div><span class="tag">Beginner</span><h3>CSS basics</h3><p>Style a page with colours, spacing, fonts, layouts and responsive design.</p><button class="btn" onclick="showLesson('css')">Open lesson</button></article>
+      <article class="card"><div class="icon">⚡</div><span class="tag">Beginner</span><h3>JavaScript basics</h3><p>Make pages interactive with variables, functions, events and simple logic.</p><button class="btn" onclick="showLesson('js')">Open lesson</button></article>
+    </div>
+    <div class="lesson-detail" id="lessonDetail" aria-live="polite"></div>
+  </section>
+  <section class="section" id="projects">
+    <div class="section-head"><div><h2>Build practical projects</h2><p class="sub">Use what you learn to make something real.</p></div></div>
+    <div class="cards">
+      <article class="card"><div class="icon">🪪</div><h3>Personal profile page</h3><p>Create a simple page introducing yourself, your interests and your skills.</p><span class="tag">HTML + CSS</span></article>
+      <article class="card"><div class="icon">🧮</div><h3>Simple calculator</h3><p>Build a calculator that accepts numbers and performs basic operations.</p><span class="tag">HTML + CSS + JS</span></article>
+      <article class="card"><div class="icon">✅</div><h3>To-do list</h3><p>Create a task list where users can add tasks and mark them complete.</p><span class="tag">JavaScript</span></article>
+    </div>
+  </section>
+  <section class="section" id="playground">
+    <div class="section-head"><div><h2>Online code playground</h2><p class="sub">Edit the example, then press Run to see your result.</p></div></div>
+    <div class="workspace">
+      <div class="workspace-top"><div><strong>HTML / CSS / JavaScript editor</strong><p>Your code runs locally in this page preview.</p></div><span class="tag">Practice area</span></div>
+      <div class="editor-grid">
+        <div><p class="editor-label">WRITE YOUR CODE</p><textarea id="codeInput" spellcheck="false"><h1>Hello, coder!</h1>
+<p>I am learning to build websites with Code Academy.</p>
+<button onclick="document.getElementById('message').textContent='You did it! Keep practising.'">Click me</button>
+<p id="message"></p>
+<style>
+  body { font-family: Arial; padding: 20px; color: #17213b; }
+  h1 { color: #4169e1; }
+  button { padding: 10px 14px; background: #35c6d8; border: 0; border-radius: 8px; }
+</style></textarea></div>
+        <div><p class="editor-label">LIVE PREVIEW</p><iframe class="preview" id="preview" title="Code preview" sandbox="allow-scripts"></iframe></div>
+      </div>
+      <div class="editor-actions"><button class="btn run" onclick="runCode()">▶ Run code</button><button class="btn reset" onclick="resetCode()">Reset example</button></div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="year"></span> Code Academy. Learn something new every day.</footer>
+<script>
+const originalCode = document.getElementById('codeInput').value;
+function runCode(){
+  const code = document.getElementById('codeInput').value;
+  document.getElementById('preview').srcdoc = code;
+}
+function resetCode(){
+  document.getElementById('codeInput').value = originalCode;
+  runCode();
+}
+function showLesson(topic){
+  const lessons = {
+    html: `<h3>HTML basics: the structure of a page</h3><p>HTML uses tags to describe content. Most tags have an opening and closing form.</p><ul><li><code>&lt;h1&gt;Title&lt;/h1&gt;</code> creates a main heading.</li><li><code>&lt;p&gt;Text&lt;/p&gt;</code> creates a paragraph.</li><li><code>&lt;a href="https://example.com"&gt;Visit&lt;/a&gt;</code> creates a link.</li></ul><p><strong>Try it:</strong> In the playground, change “Hello, coder!” to your own heading and press Run.</p>`,
+    css: `<h3>CSS basics: make a page look good</h3><p>CSS controls the appearance of HTML elements. A rule contains a selector and declarations.</p><ul><li><code>color: blue;</code> changes text colour.</li><li><code>background: lightyellow;</code> changes the background.</li><li><code>font-size: 24px;</code> changes text size.</li></ul><p><strong>Try it:</strong> Change the h1 colour in the playground's style section.</p>`,
+    js: `<h3>JavaScript basics: add interaction</h3><p>JavaScript makes web pages respond to actions.</p><ul><li><code>let score = 0;</code> creates a variable.</li><li><code>function greet() { alert("Hi!"); }</code> defines a function.</li><li><code>button</code> click events can run your function.</li></ul><p><strong>Try it:</strong> Click the button in the preview, then change the message in its code.</p>`
+  };
+  const box=document.getElementById('lessonDetail');
+  box.innerHTML=lessons[topic];
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+runCode();
+</script>
+</body>
+</html>
